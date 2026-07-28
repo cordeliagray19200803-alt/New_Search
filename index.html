@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <title>検索</title>
+</head>
+<body>
+<script>
+  
+(function lockBackNavigation(){
+  function addLockState(){
+    try{
+      history.pushState({locked:true}, "", location.href);
+    }catch(error){}
+  }
+
+  try{
+    history.replaceState({locked:true}, "", location.href);
+    addLockState();
+  }catch(error){}
+
+  window.addEventListener("popstate", function(){
+    addLockState();
+  });
+})();
+
+  window.location.replace("Search.html");
+</script>
+</body>
+</html>
