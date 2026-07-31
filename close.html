@@ -44,7 +44,6 @@
   <audio id="closeSound" preload="auto" src="closeSound.wav"></audio>
 
   <script>
-    
 (function lockBackNavigation(){
   function addLockState(){
     try{
@@ -62,28 +61,27 @@
   });
 })();
 
+window.addEventListener("load", async function(){
+  try{
+    await document.getElementById("closeSound").play();
+  }catch(error){}
 
-    window.addEventListener("load", async function(){
-      try{
-        await document.getElementById("closeSound").play();
-      }catch(error){}
+  if("speechSynthesis" in window){
+    try{
+      speechSynthesis.cancel();
+      const message = new SpeechSynthesisUtterance("ありがとうございました。");
+      message.lang = "ja-JP";
+      message.rate = 0.95;
+      message.pitch = 1.0;
+      message.volume = 1.0;
+      speechSynthesis.speak(message);
+    }catch(error){}
+  }
 
-      if("speechSynthesis" in window){
-        try{
-          speechSynthesis.cancel();
-          const message = new SpeechSynthesisUtterance("ありがとうございました。");
-          message.lang = "ja-JP";
-          message.rate = 0.95;
-          message.pitch = 1.0;
-          message.volume = 1.0;
-          speechSynthesis.speak(message);
-        }catch(error){}
-      }
-
-      setTimeout(function(){
-        window.location.replace("Search.html");
-      }, 1500);
-    });
+  setTimeout(function(){
+    window.location.replace("Search.html");
+  }, 1500);
+});
   </script>
 </body>
 </html>
